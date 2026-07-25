@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+anthropic
+scikit-learn
+pdfplumber
+python-docx
+ollama
+httpx
+sentence-transformers
+pytest
+pytest-asyncio
+requests

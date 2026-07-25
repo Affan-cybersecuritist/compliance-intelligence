@@ -1,0 +1,1051 @@
+======================================================================
+ACCEPTABLE ENCRYPTION POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Acceptable Encryption Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the
+Internet community. All or parts of this policy can be freely used for your organization.
+There is no prior approval required. If you would like to contribute a new policy or
+updated version of this policy, please send email to policy-resources@sans.org.
+Last Update Status: Updated June 2014
+1. Overview
+See Purpose.
+2. Purpose
+The purpose of this policy is to provide guidance that limits the use of encryption to those
+algorithms that have received substantial public review and have been proven to work
+effectively. Additionally, this policy provides direction to ensure that Federal regulations are
+followed, and legal authority is granted for the dissemination and use of encryption technologies
+outside of the United States.
+3. Scope
+This policy applies to all <Company Name> employees and affiliates.
+4. Policy
+4.1 Algorithm Requirements
+4.1.1 Ciphers in use must meet or exceed the set defined as "AES-compatible" or
+"partially AES-compatible" according to the IETF/IRTF Cipher Catalog, or the
+set defined for use in the United States National Institute of Standards and
+Technology (NIST) publication FIPS 140-2, or any superseding documents
+according to the date of implementation. The use of the Advanced Encryption
+Standard (AES) is strongly recommended for symmetric encryption.
+4.1.2 Algorithms in use must meet the standards defined for use in NIST publication
+FIPS 140-2 or any superseding document, according to date of implementation.
+The use of the RSA and Elliptic Curve Cryptography (ECC) algorithms is
+strongly recommended for asymmetric encryption.
+4.1.3 Signature Algorithms
+Algorithm Key Length Additional Comment
+(min)
+ECDSA P-256 Consider RFC6090 to avoid patent
+infringement.
+RSA 2048 Must use a secure padding scheme. PKCS#7
+SANS Institute 2014 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+padding scheme is recommended. Message
+hashing required.
+LDWM SHA256 Refer to LDWM Hash-based Signatures Draft
+4.2 Hash Function Requirements
+In general, <Company Name> adheres to the NIST Policy on Hash Functions.
+4.3 Key Agreement and Authentication
+4.3.1 Key exchanges must use one of the following cryptographic protocols: Diffie-
+Hellman, IKE, or Elliptic curve Diffie-Hellman (ECDH).
+4.3.2 End points must be authenticated prior to the exchange or derivation of session
+keys.
+4.3.3 Public keys used to establish trust must be authenticated prior to use. Examples
+of authentication include transmission via cryptographically signed message or
+manual verification of the public key hash.
+4.3.4 All servers used for authentication (for example, RADIUS or TACACS) must
+have installed a valid certificate signed by a known trusted provider.
+4.3.5 All servers and applications using SSL or TLS must have the certificates signed
+by a known, trusted provider.
+4.4 Key Generation
+4.4.1 Cryptographic keys must be generated and stored in a secure manner that prevents
+loss, theft, or compromise.
+4.4.2 Key generation must be seeded from an industry standard random number
+generator (RNG). For examples, see NIST Annex C: Approved Random Number
+Generators for FIPS PUB 140-2.
+5. Policy Compliance
+5.1 Compliance Measurement
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, business tool reports, internal and external audits, and feedback to the policy
+owner.
+SANS Institute 2014 – All Rights Reserved Page 2
+Consensus Policy Resource Community
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+6 Related Standards, Policies and Processes
+National Institute of Standards and Technology (NIST) publication FIPS 140-2,
+NIST Policy on Hash Functions
+7 Definitions and Terms
+The following definition and terms can be found in the SANS Glossary located at:
+https://www.sans.org/security-resources/glossary-of-terms/
+• Proprietary Encryption
+8 Revision History
+Date of Change Responsible Summary of Change
+June 2014 SANS Policy Team Updated and converted to new format.
+SANS Institute 2014 – All Rights Reserved Page 3
+
+
+======================================================================
+DATA BREACH RESPONSE
+======================================================================
+
+Data Breach Response Policy
+Created by or for the SANS Institute. Feel free to modify or use for your
+organization. If you have a policy to contribute, please send e-­‐mail to
+stephen@sans.edu
+1.0 Purpose
+The purpose of the policy is to establish the goals and the vision for the breach
+response process. This policy will clearly define to whom it applies and under what
+circumstances, and it will include the definition of a breach, staff roles and
+responsibilities, standards and metrics (e.g., to enable prioritization of the
+incidents), as well as reporting, remediation, and feedback mechanisms. The policy
+shall be well publicized and made easily available to all personnel whose duties
+involve data privacy and security protection.
+<ORGANIZATION NAME> Information Security's intentions for publishing a Data
+Breach Response Policy are to focus significant attention on data security and data
+security breaches and how <ORGANIZATION NAME>’s established culture of
+openness, trust and integrity should respond to such activity. <ORGANIZATION
+NAME> Information Security is committed to protecting <ORGANIZATION NAME>'s
+employees, partners and the company from illegal or damaging actions by
+individuals, either knowingly or unknowingly.
+1.1 Background
+This policy mandates that any individual who suspects that a theft, breach or
+exposure of <ORGANIZATION NAME> Protected data or <ORGANIZATION NAME>
+Sensitive data has occurred must immediately provide a description of what
+occurred via e-­‐mail to Helpdesk@<ORGANIZATION NAME>.org, by calling 555-­‐
+1212, or through the use of the help desk reporting web page at
+http://<ORGANIZATION NAME>. This e-­‐mail address, phone number, and web page
+are monitored by the <ORGANIZATION NAME>’s Information Security
+Administrator. This team will investigate all reported thefts, data breaches and
+exposures to confirm if a theft, breach or exposure has occurred. If a theft, breach or
+exposure has occurred, the Information Security Administrator will follow the
+appropriate procedure in place.
+2.0 Scope
+This policy applies to all whom collect, access, maintain, distribute, process, protect,
+store, use, transmit, dispose of, or otherwise handle personally identifiable
+information or Protected Health Information (PHI) of <ORGANIZATION NAME>
+members. Any agreements with vendors will contain language similar that protects
+the fund.
+3.0 Policy Confirmed theft, data breach or exposure of <ORGANIZATION
+NAME> Protected data or <ORGANIZATION NAME> Sensitive data
+As soon as a theft, data breach or exposure containing <ORGANIZATION NAME>
+Protected data or <ORGANIZATION NAME> Sensitive data is identified, the process
+of removing all access to that resource will begin.
+The Executive Director will chair an incident response team to handle the breach or
+exposure.
+The team will include members from:
+• IT Infrastructure
+• IT Applications
+• Finance (if applicable)
+• Legal
+• Communications
+• Member Services (if Member data is affected)
+• Human Resources
+• The affected unit or department that uses the involved system or output or
+whose data may have been breached or exposed
+• Additional departments based on the data type involved, Additional
+individuals as deemed necessary by the Executive Director
+Confirmed theft, breach or exposure of <ORGANIZATION NAME> data
+The Executive Director will be notified of the theft, breach or exposure. IT, along
+with the designated forensic team, will analyze the breach or exposure to determine
+the root cause.
+Work with Forensic Investigators
+As provided by <ORGANIZATION NAME> cyber insurance, the insurer will need to
+provide access to forensic investigators and experts that will determine how the
+breach or exposure occurred; the types of data involved; the number of
+internal/external individuals and/or organizations impacted; and analyze the
+breach or exposure to determine the root cause.
+Develop a communication plan.
+Work with <ORGANIZATION NAME> communications, legal and human resource
+departments to decide how to communicate the breach to: a) internal employees, b)
+the public, and c) those directly affected.
+3.2 Ownership and Responsibilities
+Roles & Responsibilities:
+• Sponsors -­‐ Sponsors are those members of the <ORGANIZATION NAME>
+community that have primary responsibility for maintaining any particular
+information resource. Sponsors may be designated by any <ORGANIZATION NAME>
+Executive in connection with their administrative responsibilities, or by the actual
+sponsorship, collection, development, or storage of information.
+• Information Security Administrator is that member of the <ORGANIZATION
+NAME> community, designated by the Executive Director or the Director,
+Information Technology (IT) Infrastructure, who provides administrative support
+for the implementation, oversight and coordination of security procedures and
+systems with respect to specific information resources in consultation with the
+relevant Sponsors.
+• Users include virtually all members of the <ORGANIZATION NAME>
+community to the extent they have authorized access to information resources, and
+may include staff, trustees, contractors, consultants, interns, temporary employees
+and volunteers.
+• The Incident Response Team shall be chaired by Executive Management and
+shall include, but will not be limited to, the following departments or their
+representatives: IT-­‐Infrastructure, IT-­‐Application Security; Communications; Legal;
+Management; Financial Services, Member Services; Human Resources.
+4.0 Enforcement
+Any < ORGANIZATION NAME > personnel found in violation of this policy may be
+subject to disciplinary action, up to and including termination of employment. Any
+third party partner company found in violation may have their network connection
+terminated.
+5.0 Definitions
+Encryption or encrypted data – The most effective way to achieve data security.
+To read an encrypted file, you must have access to a secret key or password that
+enables you to decrypt it. Unencrypted data is called plain text;
+Plain text – Unencrypted data.
+Hacker – A slang term for a computer enthusiast, i.e., a person who enjoys learning
+programming languages and computer systems and can often be considered an
+expert on the subject(s).
+Protected Health Information (PHI) -­‐ Under US law is any information about
+health status, provision of health care, or payment for health care that is created or
+collected by a "Covered Entity" (or a Business Associate of a Covered Entity), and
+can be linked to a specific individual.
+Personally Identifiable Information (PII) -­‐ Any data that could potentially
+identify a specific individual. Any information that can be used to distinguish one
+person from another and can be used for de-­‐anonymizing anonymous data can be
+considered
+Protected data -­‐ See PII and PHI
+Information Resource -­‐ The data and information assets of an organization,
+department or unit.
+Safeguards -­‐ Countermeasures, controls put in place to avoid, detect, counteract, or
+minimize security risks to physical property, information, computer systems, or
+other assets. Safeguards help to reduce the risk of damage or loss by stopping,
+deterring, or slowing down an attack against an asset.
+Sensitive data -­‐ Data that is encrypted or in plain text and contains PII or PHI data.
+See PII and PHI above.
+6.0 Revision History
+Version Date of Revision Author Description of Changes
+1.0 August 17, 2016 SANS Institute Initial version
+1.0
+
+
+======================================================================
+DISASTER RECOVERY PLAN POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Disaster Recovery Plan Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the
+Internet community. All or parts of this policy can be freely used for your organization.
+There is no prior approval required. If you would like to contribute a new policy or
+updated version of this policy, please send email to policy-resources@sans.org.
+Last Update Status: Updated June 2014
+1. Overview
+Since disasters happen so rarely, management often ignores the disaster recovery planning
+process. It is important to realize that having a contingency plan in the event of a disaster
+gives <Company Name> a competitive advantage. This policy requires management to
+financially support and diligently attend to disaster contingency planning efforts. Disasters are
+not limited to adverse weather conditions. Any event that could likely cause an extended delay
+of service should be considered. The Disaster Recovery Plan is often part of the Business
+Continuity Plan.
+2. Purpose
+This policy defines the requirement for a baseline disaster recovery plan to be developed and
+implemented by <Company Name> that will describe the process to recover IT Systems,
+Applications and Data from any type of disaster that causes a major outage.
+3. Scope
+This policy is directed to the IT Management Staff who is accountable to ensure the plan is
+developed, tested and kept up-to-date. This policy is solely to state the requirement to have a
+disaster recovery plan, it does not provide requirement around what goes into the plan or sub-
+plans.
+4. Policy
+4.1 Contingency Plans
+The following contingency plans must be created:
+• Computer Emergency Response Plan: Who is to be contacted, when, and how? What
+immediate actions must be taken in the event of certain occurrences?
+• Succession Plan: Describe the flow of responsibility when normal staff is unavailable
+to perform their duties.
+• Data Study: Detail the data stored on the systems, its criticality, and its confidentiality.
+• Criticality of Service List: List all the services provided and their order of
+importance.
+• It also explains the order of recovery in both short-term and long-term timeframes.
+SANS Institute 2014 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+• Data Backup and Restoration Plan: Detail which data is backed up, the media to
+which it is saved, where that media is stored, and how often the backup is done. It
+should also describe how that data could be recovered.
+• Equipment Replacement Plan: Describe what equipment is required to begin to
+provide services, list the order in which it is necessary, and note where to purchase
+the equipment.
+• Mass Media Management: Who is in charge of giving information to the mass
+media?
+• Also provide some guidelines on what data is appropriate to be provided.
+After creating the plans, it is important to practice them to the extent possible. Management
+should set aside time to test implementation of the disaster recovery plan. Table top exercises
+should be conducted annually. During these tests, issues that may cause the plan to fail can be
+discovered and corrected in an environment that has few consequences.
+The plan, at a minimum, should be reviewed an updated on an annual basis.
+5. Policy Compliance
+5.1 Compliance Measurement
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, periodic walk-thrus, video monitoring, business tool reports, internal and external
+audits, and feedback to the policy owner.
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec Team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+6 Related Standards, Policies and Processes
+None.
+7 Definitions and Terms
+The following definition and terms can be found in the SANS Glossary located at:
+https://www.sans.org/security-resources/glossary-of-terms/
+• Disaster
+SANS Institute 2014 – All Rights Reserved Page 2
+Consensus Policy Resource Community
+8 Revision History
+Date of Change Responsible Summary of Change
+June 2014 SANS Policy Team Updated and converted to new format.
+SANS Institute 2014 – All Rights Reserved Page 3
+
+
+======================================================================
+EMAIL POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Email Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the
+Internet community. All or parts of this policy can be freely used for your organization.
+There is no prior approval required. If you would like to contribute a new policy or
+updated version of this policy, please send email to policy-resources@sans.org.
+Last Update Status: Updated
+1 Overview
+Electronic email is pervasively used in almost all industry verticals and is often the primary
+communication and awareness method within an organization. At the same time, misuse of email
+can post many legal, privacy and security risks, thus it’s important for users to understand the
+appropriate use of electronic communications.
+2 Purpose
+The purpose of this email policy is to ensure the proper use of <Company Name> email system
+and make users aware of what <Company Name> deems as acceptable and unacceptable use of
+its email system. This policy outlines the minimum requirements for use of email within
+<Company Name> Network.
+3 Scope
+This policy covers appropriate use of any email sent from a <Company Name> email address
+and applies to all employees, vendors, and agents operating on behalf of <Company Name>.
+4 Policy
+4.1 All use of email must be consistent with <Company Name> policies and procedures of
+ethical conduct, safety, compliance with applicable laws and proper business practices.
+4.2 <Company Name> email account should be used primarily for <Company Name> business-
+related purposes; personal communication is permitted on a limited basis, but non-
+<Company Name> related commercial uses are prohibited.
+4.3 All <Company Name> data contained within an email message or an attachment must be
+secured according to the Data Protection Standard.
+4.4 Email should be retained only if it qualifies as a <Company Name> business record. Email
+is a <Company Name> business record if there exists a legitimate and ongoing business
+reason to preserve the information contained in the email.
+4.5 Email that is identified as a <Company Name> business record shall be retained according
+to <Company Name> Record Retention Schedule.
+SANS Institute 2013 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+4.6 The <Company Name> email system shall not to be used for the creation or distribution of
+any disruptive or offensive messages, including offensive comments about race, gender, hair
+color, disabilities, age, sexual orientation, pornography, religious beliefs and practice,
+political beliefs, or national origin. Employees who receive any emails with this content
+from any <Company Name> employee should report the matter to their supervisor
+immediately.
+4.7 Users are prohibited from automatically forwarding <Company Name> email to a third
+party email system (noted in 4.8 below). Individual messages which are forwarded by the
+user must not contain <Company Name> confidential or above information.
+4.8 Users are prohibited from using third-party email systems and storage servers such as
+Google, Yahoo, and MSN Hotmail etc. to conduct <Company Name> business, to create or
+memorialize any binding transactions, or to store or retain email on behalf of <Company
+Name>. Such communications and transactions should be conducted through proper
+channels using <Company Name>-approved documentation.
+4.9 Using a reasonable amount of <Company Name> resources for personal emails is
+acceptable, but non-work related email shall be saved in a separate folder from work related
+email. Sending chain letters or joke emails from a <Company Name> email account is
+prohibited.
+4.10 <Company Name> employees shall have no expectation of privacy in anything they
+store, send or receive on the company’s email system.
+4.11 <Company Name> may monitor messages without prior notice. <Company Name> is not
+obliged to monitor email messages.
+5 Policy Compliance
+5.1 Compliance Measurement
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, periodic walk-thrus, video monitoring, business tool reports, internal and external
+audits, and feedback to the policy owner.
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+6 Related Standards, Policies and Processes
+• Data Protection Standard
+SANS Institute 2013 – All Rights Reserved Page 2
+Consensus Policy Resource Community
+7 Definitions and Terms
+None.
+8 Revision History
+Date of Change Responsible Summary of Change
+Dec 2013 SANS Policy Team Updated and converted to new format.
+SANS Institute 2013 – All Rights Reserved Page 3
+
+
+======================================================================
+ACCEPTABLE USE POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Acceptable Use Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the Internet
+community. All or parts of this policy can be freely used for your organization. There is no prior
+approval required. If you would like to contribute a new policy or updated version of this policy,
+please send email to policy-resources@sans.org.
+Last Update Status: Updated June 2014
+1. Overview
+Infosec’s intentions for publishing an Acceptable Use Policy are not to impose restrictions that
+are contrary to <Company Name>’s established culture of openness, trust and integrity. Infosec
+is committed to protecting <Company Name>'s employees, partners and the company from
+illegal or damaging actions by individuals, either knowingly or unknowingly.
+Internet/Intranet/Extranet-related systems, including but not limited to computer equipment,
+software, operating systems, storage media, network accounts providing electronic mail, WWW
+browsing, and FTP, are the property of <Company Name>. These systems are to be used for
+business purposes in serving the interests of the company, and of our clients and customers in the
+course of normal operations. Please review Human Resources policies for further details.
+Effective security is a team effort involving the participation and support of every <Company
+Name> employee and affiliate who deals with information and/or information systems. It is the
+responsibility of every computer user to know these guidelines, and to conduct their activities
+accordingly.
+2. Purpose
+The purpose of this policy is to outline the acceptable use of computer equipment at <Company
+Name>. These rules are in place to protect the employee and <Company Name>. Inappropriate
+use exposes <Company Name> to risks including virus attacks, compromise of network systems
+and services, and legal issues.
+3. Scope
+This policy applies to the use of information, electronic and computing devices, and network
+resources to conduct <Company Name> business or interact with internal networks and business
+systems, whether owned or leased by <Company Name>, the employee, or a third party. All
+employees, contractors, consultants, temporary, and other workers at <Company Name> and its
+subsidiaries are responsible for exercising good judgment regarding appropriate use of
+information, electronic devices, and network resources in accordance with <Company Name>
+SANS Institute 2014 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+policies and standards, and local laws and regulation. Exceptions to this policy are documented
+in section 5.2
+This policy applies to employees, contractors, consultants, temporaries, and other workers at
+<Company Name>, including all personnel affiliated with third parties. This policy applies to all
+equipment that is owned or leased by <Company Name>.
+4. Policy
+4.1 General Use and Ownership
+4.1.1 <Company Name> proprietary information stored on electronic and computing devices
+whether owned or leased by <Company Name>, the employee or a third party, remains
+the sole property of <Company Name>. You must ensure through legal or technical
+means that proprietary information is protected in accordance with the Data Protection
+Standard.
+4.1.2 You have a responsibility to promptly report the theft, loss or unauthorized disclosure of
+<Company Name> proprietary information.
+4.1.3 You may access, use or share <Company Name> proprietary information only to the
+extent it is authorized and necessary to fulfill your assigned job duties.
+4.1.4 Employees are responsible for exercising good judgment regarding the reasonableness of
+personal use. Individual departments are responsible for creating guidelines concerning
+personal use of Internet/Intranet/Extranet systems. In the absence of such policies,
+employees should be guided by departmental policies on personal use, and if there is any
+uncertainty, employees should consult their supervisor or manager.
+4.1.5 For security and network maintenance purposes, authorized individuals within
+<Company Name> may monitor equipment, systems and network traffic at any time, per
+Infosec's Audit Policy.
+4.1.6 <Company Name> reserves the right to audit networks and systems on a periodic basis to
+ensure compliance with this policy.
+4.2 Security and Proprietary Information
+4.2.1 All mobile and computing devices that connect to the internal network must comply with
+the Minimum Access Policy.
+SANS Institute 2014 – All Rights Reserved Page 2
+Consensus Policy Resource Community
+4.2.2 System level and user level passwords must comply with the Password Policy. Providing
+access to another individual, either deliberately or through failure to secure its access, is
+prohibited.
+4.2.3 All computing devices must be secured with a password-protected screensaver with the
+automatic activation feature set to 10 minutes or less. You must lock the screen or log off
+when the device is unattended.
+4.2.4 Postings by employees from a <Company Name> email address to newsgroups should
+contain a disclaimer stating that the opinions expressed are strictly their own and not
+necessarily those of <Company Name>, unless posting is in the course of business duties.
+4.2.5 Employees must use extreme caution when opening e-mail attachments received from
+unknown senders, which may contain malware.
+4.3 Unacceptable Use
+The following activities are, in general, prohibited. Employees may be exempted from these
+restrictions during the course of their legitimate job responsibilities (e.g., systems administration
+staff may have a need to disable the network access of a host if that host is disrupting production
+services).
+Under no circumstances is an employee of <Company Name> authorized to engage in any
+activity that is illegal under local, state, federal or international law while utilizing <Company
+Name>-owned resources.
+The lists below are by no means exhaustive, but attempt to provide a framework for activities
+which fall into the category of unacceptable use.
+4.3.1 System and Network Activities
+The following activities are strictly prohibited, with no exceptions:
+1. Violations of the rights of any person or company protected by copyright, trade secret,
+patent or other intellectual property, or similar laws or regulations, including, but not
+limited to, the installation or distribution of "pirated" or other software products that are
+not appropriately licensed for use by <Company Name>.
+2. Unauthorized copying of copyrighted material including, but not limited to, digitization
+and distribution of photographs from magazines, books or other copyrighted sources,
+copyrighted music, and the installation of any copyrighted software for which <Company
+Name> or the end user does not have an active license is strictly prohibited.
+3. Accessing data, a server or an account for any purpose other than conducting <Company
+Name> business, even if you have authorized access, is prohibited.
+SANS Institute 2014 – All Rights Reserved Page 3
+Consensus Policy Resource Community
+4. Exporting software, technical information, encryption software or technology, in
+violation of international or regional export control laws, is illegal. The appropriate
+management should be consulted prior to export of any material that is in question.
+5. Introduction of malicious programs into the network or server (e.g., viruses, worms,
+Trojan horses, e-mail bombs, etc.).
+6. Revealing your account password to others or allowing use of your account by others.
+This includes family and other household members when work is being done at home.
+7. Using a <Company Name> computing asset to actively engage in procuring or
+transmitting material that is in violation of sexual harassment or hostile workplace laws
+in the user's local jurisdiction.
+8. Making fraudulent offers of products, items, or services originating from any <Company
+Name> account.
+9. Making statements about warranty, expressly or implied, unless it is a part of normal job
+duties.
+10. Effecting security breaches or disruptions of network communication. Security breaches
+include, but are not limited to, accessing data of which the employee is not an intended
+recipient or logging into a server or account that the employee is not expressly authorized
+to access, unless these duties are within the scope of regular duties. For purposes of this
+section, "disruption" includes, but is not limited to, network sniffing, pinged floods,
+packet spoofing, denial of service, and forged routing information for malicious purposes.
+11. Port scanning or security scanning is expressly prohibited unless prior notification to
+Infosec is made.
+12. Executing any form of network monitoring which will intercept data not intended for the
+employee's host, unless this activity is a part of the employee's normal job/duty.
+13. Circumventing user authentication or security of any host, network or account.
+14. Introducing honeypots, honeynets, or similar technology on the <Company Name>
+network.
+15. Interfering with or denying service to any user other than the employee's host (for
+example, denial of service attack).
+16. Using any program/script/command, or sending messages of any kind, with the intent to
+interfere with, or disable, a user's terminal session, via any means, locally or via the
+Internet/Intranet/Extranet.
+17. Providing information about, or lists of, <Company Name> employees to parties outside
+<Company Name>.
+SANS Institute 2014 – All Rights Reserved Page 4
+Consensus Policy Resource Community
+4.3.2 Email and Communication Activities
+When using company resources to access and use the Internet, users must realize they represent
+the company. Whenever employees state an affiliation to the company, they must also clearly
+indicate that "the opinions expressed are my own and not necessarily those of the company".
+Questions may be addressed to the IT Department
+1. Sending unsolicited email messages, including the sending of "junk mail" or other
+advertising material to individuals who did not specifically request such material (email
+spam).
+2. Any form of harassment via email, telephone or paging, whether through language,
+frequency, or size of messages.
+3. Unauthorized use, or forging, of email header information.
+4. Solicitation of email for any other email address, other than that of the poster's account,
+with the intent to harass or to collect replies.
+5. Creating or forwarding "chain letters", "Ponzi" or other "pyramid" schemes of any type.
+6. Use of unsolicited email originating from within <Company Name>'s networks of other
+Internet/Intranet/Extranet service providers on behalf of, or to advertise, any service
+hosted by <Company Name> or connected via <Company Name>'s network.
+7. Posting the same or similar non-business-related messages to large numbers of Usenet
+newsgroups (newsgroup spam).
+4.3.3 Blogging and Social Media
+1. Blogging by employees, whether using <Company Name>’s property and systems or
+personal computer systems, is also subject to the terms and restrictions set forth in this
+Policy. Limited and occasional use of <Company Name>’s systems to engage in
+blogging is acceptable, provided that it is done in a professional and responsible manner,
+does not otherwise violate <Company Name>’s policy, is not detrimental to <Company
+Name>’s best interests, and does not interfere with an employee's regular work duties.
+Blogging from <Company Name>’s systems is also subject to monitoring.
+2. <Company Name>’s Confidential Information policy also applies to blogging. As such,
+Employees are prohibited from revealing any <Company> confidential or proprietary
+information, trade secrets or any other material covered by <Company>’s Confidential
+Information policy when engaged in blogging.
+3. Employees shall not engage in any blogging that may harm or tarnish the image,
+reputation and/or goodwill of <Company Name> and/or any of its employees. Employees
+are also prohibited from making any discriminatory, disparaging, defamatory or harassing
+SANS Institute 2014 – All Rights Reserved Page 5
+Consensus Policy Resource Community
+comments when blogging or otherwise engaging in any conduct prohibited by <Company
+Name>’s Non-Discrimination and Anti-Harassment policy.
+4. Employees may also not attribute personal statements, opinions or beliefs to <Company
+Name> when engaged in blogging. If an employee is expressing his or her beliefs and/or
+opinions in blogs, the employee may not, expressly or implicitly, represent themselves as
+an employee or representative of <Company Name>. Employees assume any and all risk
+associated with blogging.
+5. Apart from following all laws pertaining to the handling and disclosure of copyrighted or
+export controlled materials, <Company Name>’s trademarks, logos and any other
+<Company Name> intellectual property may also not be used in connection with any
+blogging activity
+5. Policy Compliance
+5.1 Compliance Measurement
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, business tool reports, internal and external audits, and feedback to the policy
+owner.
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+6. Related Standards, Policies and Processes
+• Data Classification Policy
+• Data Protection Standard
+• Social Media Policy
+• Minimum Access Policy
+• Password Policy
+7. Definitions and Terms
+The following definition and terms can be found in the SANS Glossary located at:
+https://www.sans.org/security-resources/glossary-of-terms/
+• Blogging
+SANS Institute 2014 – All Rights Reserved Page 6
+Consensus Policy Resource Community
+• Honeypot
+• Honeynet
+• Proprietary Information
+• Spam
+8. Revision History
+Date of Responsible Summary of Change
+Change
+June 2014 SANS Policy Team Updated and converted to new format
+SANS Institute 2014 – All Rights Reserved Page 7
+
+
+======================================================================
+PASSWORD PROTECTION POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Password Protection Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the
+Internet community. All or parts of this policy can be freely used for your organization.
+There is no prior approval required. If you would like to contribute a new policy or
+updated version of this policy, please send email to policy-resources@sans.org.
+Last Update Status: Updated October, 2017
+1. Overview
+Passwords are an important aspect of computer security. A poorly chosen password may result
+in unauthorized access and/or exploitation of our resources. All staff, including contractors and
+vendors with access to <Company Name> systems, are responsible for taking the appropriate
+steps, as outlined below, to select and secure their passwords.
+2. Purpose
+The purpose of this policy is to establish a standard for creation of strong passwords and the
+protection of those passwords.
+3. Scope
+The scope of this policy includes all personnel who have or are responsible for an account (or
+any form of access that supports or requires a password) on any system that resides at any
+<Company Name> facility, has access to the <Company Name> network, or stores any non-
+public <Company Name> information.
+4. Policy
+4.1 Password Creation
+4.1.1 All user-level and system-level passwords must conform to the Password Construction
+Guidelines.
+4.1.2 Users must use a separate, unique password for each of their work related accounts.
+Users may not use any work related passwords for their own, personal accounts.
+4.1.3 User accounts that have system-level privileges granted through group memberships or
+programs such as sudo must have a unique password from all other accounts held by that
+user to access system-level privileges. In addition, it is highly recommend that some
+form of multi-factor authentication is used for any privileged accounts
+4.2 Password Change
+4.2.1 Passwords should be changed only when there is reason to believe a password has been
+compromised.
+4.2.2 Password cracking or guessing may be performed on a periodic or random basis by the
+Infosec Team or its delegates. If a password is guessed or cracked during one of these
+SANS Institute 2014– All Rights Reserved Page 1
+Consensus Policy Resource Community
+scans, the user will be required to change it to be in compliance with the Password
+Construction Guidelines.
+4.3 Password Protection
+4.3.1 Passwords must not be shared with anyone, including supervisors and coworkers. All
+passwords are to be treated as sensitive, Confidential <Company Name> information.
+Corporate Information Security recognizes that legacy applications do not support proxy
+systems in place. Please refer to the technical reference for additional details.
+4.3.2 Passwords must not be inserted into email messages, Alliance cases or other forms of
+electronic communication, nor revealed over the phone to anyone.
+4.3.3 Passwords may be stored only in “password managers” authorized by the organization.
+4.3.4 Do not use the "Remember Password" feature of applications (for example, web
+browsers).
+4.3.5 Any user suspecting that his/her password may have been compromised must report the
+incident and change all passwords.
+4.4 Application Development
+Application developers must ensure that their programs contain the following security
+precautions:
+4.4.1 Applications must support authentication of individual users, not groups.
+4.4.2 Applications must not store passwords in clear text or in any easily reversible form.
+4.4.3 Applications must not transmit passwords in clear text over the network.
+4.4.4 Applications must provide for some sort of role management, such that one user can take
+over the functions of another without having to know the other's password.
+4.5 Multi-Factor Authentication
+4.5.1 Multi-factor authentication is highly encouraged and should be used whenever possible,
+not only for work related accounts but personal accounts also.
+5. Policy Compliance
+5.1 Compliance Measurement
+SANS Institute 2014– All Rights Reserved Page 2
+Consensus Policy Resource Community
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, periodic walk-thrus, video monitoring, business tool reports, internal and external
+audits, and feedback to the policy owner.
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec Team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+6 Related Standards, Policies and Processes
+• Password Construction Guidelines
+7 Revision History
+Date of Change Responsible Summary of Change
+June 2014 SANS Policy Team Updated and converted to new format.
+October, 2017 SANS Policy Team Updated to confirm with new NIST SP800-63.3
+standards.
+SANS Institute 2014– All Rights Reserved Page 3
+
+
+======================================================================
+REMOTE ACCESS POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Remote Access Policy
+1. Overview
+Remote access to our corporate network is essential to maintain our Team’s productivity, but in
+many cases this remote access originates from networks that may already be compromised or are
+at a significantly lower security posture than our corporate network. While these remote
+networks are beyond the control of Hypergolic Reactions, LLC policy, we must mitigate these
+external risks the best of our ability.
+2. Purpose
+The purpose of this policy is to define rules and requirements for connecting to <Company
+Name>'s network from any host. These rules and requirements are designed to minimize the
+potential exposure to <Company Name> from damages which may result from unauthorized use
+of <Company Name> resources. Damages include the loss of sensitive or company confidential
+data, intellectual property, damage to public image, damage to critical <Company Name>
+internal systems, and fines or other financial liabilities incurred as a result of those losses.
+3. Scope
+This policy applies to all <Company Name> employees, contractors, vendors and agents with a
+<Company Name>-owned or personally-owned computer or workstation used to connect to the
+<Company Name> network. This policy applies to remote access connections used to do work
+on behalf of <Company Name>, including reading or sending email and viewing intranet web
+resources. This policy covers any and all technical implementations of remote access used to
+connect to <Company Name> networks.
+4. Policy
+It is the responsibility of <Company Name> employees, contractors, vendors and agents with
+remote access privileges to <Company Name>'s corporate network to ensure that their remote
+access connection is given the same consideration as the user's on-site connection to <Company
+Name>.
+General access to the Internet for recreational use through the <Company Name> network is
+strictly limited to <Company Name> employees, contractors, vendors and agents (hereafter
+referred to as “Authorized Users”). When accessing the <Company Name> network from a
+personal computer, Authorized Users are responsible for preventing access to any <Company
+Name> computer resources or data by non-Authorized Users. Performance of illegal activities
+through the <Company Name> network by any user (Authorized or otherwise) is prohibited.
+The Authorized User bears responsibility for and consequences of misuse of the Authorized
+User’s access. For further information and definitions, see the Acceptable Use Policy.
+Authorized Users will not use <Company Name> networks to access the Internet for outside
+business interests.
+SANS Institute 2014 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+For additional information regarding <Company Name>'s remote access connection options,
+including how to obtain a remote access login, free anti-virus software, troubleshooting, etc., go
+to the Remote Access Services website (company url).
+4.1 Requirements
+4.1.1 Secure remote access must be strictly controlled with encryption (i.e., Virtual Private
+Networks (VPNs)) and strong pass-phrases. For further information see the Acceptable
+Encryption Policy and the Password Policy.
+4.1.2 Authorized Users shall protect their login and password, even from family members.
+4.1.3 While using a <Company Name>-owned computer to remotely connect to <Company
+Name>'s corporate network, Authorized Users shall ensure the remote host is not
+connected to any other network at the same time, with the exception of personal networks
+that are under their complete control or under the complete control of an Authorized User
+or Third Party.
+4.1.4 Use of external resources to conduct <Company Name> business must be approved in
+advance by InfoSec and the appropriate business unit manager.
+4.1.5 All hosts that are connected to <Company Name> internal networks via remote access
+technologies must use the most up-to-date anti-virus software (place url to corporate
+software site here), this includes personal computers. Third party connections must
+comply with requirements as stated in the Third Party Agreement.
+4.1.6 Personal equipment used to connect to <Company Name>'s networks must meet the
+requirements of <Company Name>-owned equipment for remote access as stated in the
+Hardware and Software Configuration Standards for Remote Access to <Company
+Name> Networks.
+5. Policy Compliance
+5.1 Compliance Measurement
+The Infosec Team will verify compliance to this policy through various methods, including but
+not limited to, periodic walk-thrus, video monitoring, business tool reports, internal and external
+audits, and inspection, and will provide feedback to the policy owner and appropriate business
+unit manager.
+5.2 Exceptions
+Any exception to the policy must be approved by Remote Access Services and the Infosec Team
+in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+SANS Institute 2014 – All Rights Reserved Page 2
+Consensus Policy Resource Community
+6 Related Standards, Policies and Processes
+Please review the following policies for details of protecting information when accessing the
+corporate network via remote access methods, and acceptable use of <Company Name>’s
+network:
+ Acceptable Encryption Policy
+ Acceptable Use Policy
+ Password Policy
+ Third Party Agreement
+ Hardware and Software Configuration Standards for Remote Access to <Company
+Name> Networks
+7 Revision History
+Date of Change Responsible Summary of Change
+June 2014 SANS Policy Team Updated and converted to new format.
+Added an Overview; created a group term for
+company employees, contractors, etc. (“Authorized
+April 2015 Christopher Jarko
+Users”); strengthened the policy by explicitly
+limiting use of company resources to Authorized
+Users only; combined Requirements when possible,
+or eliminated Requirements better suited for a
+Standard (and added a reference to that Standard);
+consolidated list of related references to end of
+Policy.
+SANS Institute 2014 – All Rights Reserved Page 3
+
+
+======================================================================
+RISK ASSESSMENT POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Risk Assessment Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the
+Internet community. All or parts of this policy can be freely used for your organization.
+There is no prior approval required. If you would like to contribute a new policy or
+updated version of this policy, please send email to policy-resources@sans.org.
+Last Update Status: Retired
+1. Overview
+See Purpose.
+2. Purpose
+To empower Infosec to perform periodic information security risk assessments (RAs) for the
+purpose of determining areas of vulnerability, and to initiate appropriate remediation.
+3. Scope
+Risk assessments can be conducted on any entity within <Company Name> or any outside entity
+that has signed a Third Party Agreement with <Company Name>. RAs can be conducted on any
+information system, to include applications, servers, and networks, and any process or procedure
+by which these systems are administered and/or maintained.
+4. Policy
+The execution, development and implementation of remediation programs is the joint
+responsibility of Infosec and the department responsible for the system area being assessed.
+Employees are expected to cooperate fully with any RA being conducted on systems for which
+they are held accountable. Employees are further expected to work with the Infosec Risk
+Assessment Team in the development of a remediation plan.
+For additional information, go to the Risk Assessment Process.
+5. Policy Compliance
+5.1 Compliance Measurement
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, business tool reports, internal and external audits, and feedback to the policy
+owner.
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+SANS Institute 2013 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+6 Related Standards, Policies and Processes
+• Risk Assessment Process
+• Third Party Agreement
+7 Definitions and Terms
+None.
+8 Revision History
+Date of Change Responsible Summary of Change
+Dec 2013 SANS Policy Team Converted to new format and retired
+SANS Institute 2013 – All Rights Reserved Page 2
+
+
+======================================================================
+SERVER SECURITY POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Server Security Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the
+Internet community. All or parts of this policy can be freely used for your organization.
+There is no prior approval required. If you would like to contribute a new policy or
+updated version of this policy, please send email to policy-resources@sans.org.
+Last Update Status: Updated June 2014
+1. Overview
+Unsecured and vulnerable servers continue to be a major entry point for malicious threat actors.
+Consistent Server installation policies, ownership and configuration management are all about
+doing the basics well.
+2. Purpose
+The purpose of this policy is to establish standards for the base configuration of internal server
+equipment that is owned and/or operated by <Company Name>. Effective implementation of this
+policy will minimize unauthorized access to <Company Name> proprietary information and
+technology.
+3. Scope
+All employees, contractors, consultants, temporary and other workers at Cisco and its
+subsidiaries must adhere to this policy. This policy applies to server equipment that is owned,
+operated, or leased by Cisco or registered under a Cisco-owned internal network domain.
+This policy specifies requirements for equipment on the internal Cisco network. For secure
+configuration of equipment external to Cisco on the DMZ, see the Internet DMZ Equipment
+Policy.
+4. Policy
+4.1 General Requirements
+4.1.1 All internal servers deployed at <Company Name> must be owned by an operational
+group that is responsible for system administration. Approved server configuration guides
+must be established and maintained by each operational group, based on business needs
+and approved by InfoSec. Operational groups should monitor configuration compliance
+and implement an exception policy tailored to their environment. Each operational group
+must establish a process for changing the configuration guides, which includes review
+and approval by InfoSec. The following items must be met:
+• Servers must be registered within the corporate enterprise management system. At a
+minimum, the following information is required to positively identify the point of
+contact:
+SANS Institute 2014 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+o Server contact(s) and location, and a backup contact
+o Hardware and Operating System/Version
+o Main functions and applications, if applicable
+• Information in the corporate enterprise management system must be kept up-to-date.
+• Configuration changes for production servers must follow the appropriate change
+management procedures
+4.1.2 For security, compliance, and maintenance purposes, authorized personnel may monitor
+and audit equipment, systems, processes, and network traffic per the Audit Policy.
+4.2 Configuration Requirements
+4.2.1 Operating System configuration should be in accordance with approved InfoSec
+guidelines.
+4.2.2 Services and applications that will not be used must be disabled where practical.
+4.2.3 Access to services should be logged and/or protected through access-control methods
+such as a web application firewall, if possible.
+4.2.4 The most recent security patches must be installed on the system as soon as practical, the
+only exception being when immediate application would interfere with business
+requirements.
+4.2.5 Trust relationships between systems are a security risk, and their use should be avoided.
+Do not use a trust relationship when some other method of communication is sufficient.
+4.2.6 Always use standard security principles of least required access to perform a function.
+Do not use root when a non-privileged account will do.
+4.2.7 If a methodology for secure channel connection is available (i.e., technically feasible),
+privileged access must be performed over secure channels, (e.g., encrypted network
+connections using SSH or IPSec).
+4.2.8 Servers should be physically located in an access-controlled environment.
+4.2.9 Servers are specifically prohibited from operating from uncontrolled cubicle areas.
+4.3 Monitoring
+4.3.1 All security-related events on critical or sensitive systems must be logged and audit trails
+saved as follows:
+• All security related logs will be kept online for a minimum of 1 week.
+• Daily incremental tape backups will be retained for at least 1 month.
+• Weekly full tape backups of logs will be retained for at least 1 month.
+• Monthly full backups will be retained for a minimum of 2 years.
+4.3.2 Security-related events will be reported to InfoSec, who will review logs and report
+incidents to IT management. Corrective measures will be prescribed as needed. Security-
+related events include, but are not limited to:
+• Port-scan attacks
+• Evidence of unauthorized access to privileged accounts
+SANS Institute 2014 – All Rights Reserved Page 2
+Consensus Policy Resource Community
+• Anomalous occurrences that are not related to specific applications on the host.
+5. Policy Compliance
+5.1 Compliance Measurement
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, periodic walk-thrus, video monitoring, business tool reports, internal and external
+audits, and feedback to the policy owner.
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+6 Related Standards, Policies and Processes
+• Audit Policy
+• DMZ Equipment Policy
+7 Definitions and Terms
+The following definition and terms can be found in the SANS Glossary located at:
+https://www.sans.org/security-resources/glossary-of-terms/
+• De-militarized zone (DMZ)
+8 Revision History
+Date of Change Responsible Summary of Change
+June 2014 SANS Policy Team Updated and converted to new format.
+SANS Institute 2014 – All Rights Reserved Page 3
+
+
+======================================================================
+TECHNOLOGY EQUIPMENT DISPOSAL POLICY
+======================================================================
+
+Consensus Policy Resource Community
+Technology Equipment Disposal Policy
+Free Use Disclaimer: This policy was created by or for the SANS Institute for the
+Internet community. All or parts of this policy can be freely used for your organization.
+There is no prior approval required. If you would like to contribute a new policy or
+updated version of this policy, please send email to policy-resources@sans.org.
+Last Update Status: Updated June 2014
+1. Overview
+Technology equipment often contains parts which cannot simply be thrown away. Proper
+disposal of equipment is both environmentally responsible and often required by law. In
+addition, hard drives, USB drives, CD-ROMs and other storage media contain various kinds of
+<Company Name> data, some of which is considered sensitive. In order to protect our
+constituent’s data, all storage mediums must be properly erased before being disposed of.
+However, simply deleting or even formatting data is not considered sufficient. When deleting
+files or formatting a device, data is marked for deletion, but is still accessible until being
+overwritten by a new file. Therefore, special tools must be used to securely erase data prior to
+equipment disposal.
+2. Purpose
+The purpose of this policy it to define the guidelines for the disposal of technology equipment
+and components owned by <Company Name>.
+3. Scope
+This policy applies to any computer/technology equipment or peripheral devices that are no
+longer needed within <Company Name> including, but not limited to the following: personal
+computers, servers, hard drives, laptops, mainframes, smart phones, or handheld computers ( i.e.,
+Windows Mobile, iOS or Android-based devices), peripherals (i.e., keyboards, mice, speakers),
+printers, scanners, typewriters, compact and floppy discs, portable storage devices (i.e., USB
+drives), backup tapes, printed materials.
+All <Company Name> employees and affiliates must comply with this policy.
+4. Policy
+4.1 Technology Equipment Disposal
+4.1.1 When Technology assets have reached the end of their useful life they should be sent to
+the <Equipment Disposal Team> office for proper disposal.
+4.1.2 The <Equipment Disposal Team> will securely erase all storage mediums in accordance
+with current industry best practices.
+SANS Institute 2014 – All Rights Reserved Page 1
+Consensus Policy Resource Community
+4.1.3 All data including, all files and licensed software shall be removed from equipment using
+disk sanitizing software that cleans the media overwriting each and every disk sector of
+the machine with zero-filled blocks, meeting Department of Defense standards.
+4.1.4 No computer or technology equipment may be sold to any individual other than through
+the processes identified in this policy (Section 4.2 below).
+4.1.5 No computer equipment should be disposed of via skips, dumps, landfill etc. Electronic
+recycling bins may be periodically placed in locations around <Company Name>. These
+can be used to dispose of equipment. The <Equipment Disposal Team> will properly
+remove all data prior to final disposal.
+4.1.6 All electronic drives must be degaussed or overwritten with a commercially available
+disk cleaning program. Hard drives may also be removed and rendered unreadable
+(drilling, crushing or other demolition methods).
+4.1.7 Computer Equipment refers to desktop, laptop, tablet or netbook computers, printers,
+copiers, monitors, servers, handheld devices, telephones, cell phones, disc drives or any
+storage device, network switches, routers, wireless access points, batteries, backup tapes,
+etc.
+4.1.8 The <Equipment Disposal Team> will place a sticker on the equipment case indicating
+the disk wipe has been performed. The sticker will include the date and the initials of the
+technician who performed the disk wipe.
+4.1.9 Technology equipment with non-functioning memory or storage technology will have the
+memory or storage device removed and it will be physically destroyed.
+4.2 Employee Purchase of Disposed Equipment
+4.2.1 Equipment which is working, but reached the end of its useful life to <Company Name>,
+will be made available for purchase by employees.
+4.2.2 A lottery system will be used to determine who has the opportunity to purchase available
+equipment.
+4.2.3 All equipment purchases must go through the lottery process. Employees cannot
+purchase their office computer directly or “reserve” a system. This ensures that all
+employees have an equal chance of obtaining equipment.
+4.2.4 Finance and Information Technology will determine an appropriate cost for each item.
+4.2.5 All purchases are final. No warranty or support will be provided with any equipment
+sold.
+4.2.6 Any equipment not in working order or remaining from the lottery process will be
+donated or disposed of according to current environmental guidelines. Information
+SANS Institute 2014 – All Rights Reserved Page 2
+Consensus Policy Resource Community
+4.2.7 Technology has contracted with several organizations to donate or properly dispose of
+outdated technology assets.
+4.2.8 Prior to leaving <Company Name> premises, all equipment must be removed from the
+Information Technology inventory system.
+5. Policy Compliance
+5.1 Compliance Measurement
+The Infosec team will verify compliance to this policy through various methods, including but
+not limited to, business tool reports, internal and external audits, and feedback to the policy
+owner.
+5.2 Exceptions
+Any exception to the policy must be approved by the Infosec Team in advance.
+5.3 Non-Compliance
+An employee found to have violated this policy may be subject to disciplinary action, up to and
+including termination of employment.
+6 Related Standards, Policies and Processes
+None.
+7 Definitions and Terms
+None.
+8 Revision History
+Date of Change Responsible Summary of Change
+June 2014 SANS Policy Team Updated and converted to new format.
+SANS Institute 2014 – All Rights Reserved Page 3

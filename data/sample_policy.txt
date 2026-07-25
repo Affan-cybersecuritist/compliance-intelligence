@@ -1,0 +1,28 @@
+Acme Corp Information Security Policy
+
+1. Information Security Policy
+Acme Corp maintains a formal information security policy, approved by senior management,
+which is reviewed annually and communicated to all employees during onboarding.
+
+2. Access Control
+Access to company systems is granted on a least-privilege basis. All employees must use
+multi-factor authentication (MFA) to access internal systems. Access rights are reviewed
+quarterly by the IT security team, and revoked immediately upon employee termination.
+
+3. Employee Training
+All new employees complete a mandatory information security awareness training course
+within their first 30 days of employment, covering phishing, password hygiene, and data
+handling procedures.
+
+4. Data Backup
+Critical business data is backed up daily to an encrypted offsite location. Backup
+integrity is tested on a monthly basis by the infrastructure team.
+
+5. Incident Reporting
+Employees are required to report any suspected security incident to the IT helpdesk
+within 24 hours of discovery. The security team investigates all reported incidents
+and maintains a log of resolutions.
+
+6. Remote Work
+Employees working remotely must connect via company-approved VPN and are prohibited
+from accessing sensitive data on personal, unmanaged devices.

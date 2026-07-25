@@ -1,0 +1,516 @@
+/* ─────────────────────────────────────────────────────────────
+   Compliance Intelligence — dashboard.css
+   Clean White Enterprise Workspace & Command Center Styles
+───────────────────────────────────────────────────────────── */
+
+#root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* Deliberately no background here. #bg-canvas-3d sits behind #root at
+     z-index: -1000, but it's a sibling in the SAME stacking context — an
+     opaque background on #root paints in normal flow order, which is
+     AFTER (on top of) any negative-z-index sibling, regardless of z-index
+     value. An opaque fill here was completely hiding the WebGL canvas the
+     whole time; html/body already carry the same base color underneath
+     the canvas, so #root doesn't need its own. */
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  perspective: 1400px;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  position: relative;
+  z-index: 20;
+  width: 88px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 0;
+  gap: 6px;
+  background: var(--card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid var(--border-soft);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.05);
+  transition: transform 0.4s var(--ease), opacity 0.4s;
+}
+.sidebar-logo {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 26px;
+}
+.sidebar-logo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  background: var(--gold-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
+}
+
+.nav-item {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  border: none;
+  background: transparent;
+  transition: all 0.2s var(--ease);
+}
+.nav-item:hover {
+  transform: translateY(-2px) scale(1.08);
+  color: var(--gold);
+}
+.nav-item.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold-border);
+}
+.nav-tooltip {
+  position: absolute;
+  left: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #111827;
+  border: 1px solid var(--gold-border);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.nav-item:hover .nav-tooltip { opacity: 1; }
+
+.nav-divider {
+  width: 36px;
+  height: 1px;
+  background: var(--border-soft);
+  margin: 10px 0;
+}
+.nav-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.nav-newbtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-newbtn:hover { color: var(--gold); background: var(--gold-soft); }
+.nav-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+/* ── Main Workspace ── */
+#main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  perspective: 1800px;
+}
+.view {
+  display: none;
+  transform-style: preserve-3d;
+}
+.view.active {
+  display: block;
+}
+
+/* ── Upload Landing View ── */
+#view-upload .inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 64px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-align: center;
+  margin: 0 0 16px;
+  color: var(--text-1);
+}
+.hero-gradient {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-3);
+  text-align: center;
+  max-width: 520px;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.trust-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+.trust-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+}
+
+.dropzone {
+  width: 100%;
+  max-width: 600px;
+  background: var(--card);
+  border: 2px dashed var(--gold-border);
+  border-radius: var(--r-3xl);
+  padding: 48px 36px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.15s ease-out;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-lg);
+}
+.dropzone.drag-over {
+  border-color: var(--gold);
+  border-style: solid;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+.dropzone-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--gold-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  color: var(--gold);
+}
+.dropzone-label {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 6px;
+}
+.dropzone-sub {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+#file-input { display: none; }
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--success-soft);
+  border: 1px solid var(--success);
+  border-radius: 11px;
+  padding: 9px 12px 9px 16px;
+  text-align: left;
+}
+.file-chip span {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 24px;
+}
+.opt-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+.opt-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-4);
+  margin-bottom: 11px;
+}
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.opt-row input[type=checkbox], .opt-row input[type=radio] {
+  accent-color: var(--gold);
+}
+.opt-row span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.analyze-btn {
+  width: 100%;
+  max-width: 600px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text-4);
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  cursor: not-allowed;
+  transition: all 0.2s;
+}
+.analyze-btn.ready {
+  background: var(--gold-grad);
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 10px 34px rgba(59, 130, 246, 0.35);
+}
+
+/* ── Results View & Command Center Cards ── */
+#view-results .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+.res-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.metric-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-lg);
+}
+.metric-lbl { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; }
+.metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; margin: 8px 0 4px; color: var(--text-1); }
+.metric-sub { font-size: 12px; color: var(--text-4); }
+
+.analysis-info {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.analysis-info summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  list-style: none;
+}
+.analysis-info summary::-webkit-details-marker { display: none; }
+.analysis-info summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--gold);
+  transition: transform 0.15s;
+}
+.analysis-info[open] summary::before { transform: rotate(90deg); }
+.analysis-info-row {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0 8px 18px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.analysis-info-row:first-of-type { margin-top: 10px; }
+.analysis-info-label {
+  flex: 0 0 150px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.analysis-info-val { color: var(--text-3); }
+
+.tab-nav {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 24px;
+}
+.tab-btn {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-3);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* Without this, every tab pane (Themes/Evidence/Top Gaps/DPDP/Review) rendered
+   as a normal stacked block div all the time — clicking a tab button just
+   changed which one was animated on top momentarily, since nothing actually
+   hid the other four. That's what made tab switching (and the "Evidence"
+   filter buttons underneath it) look broken. */
+.tab-pane {
+  display: none;
+}
+.tab-pane.active {
+  display: block;
+}
+
+.control-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.control-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+.ctrl-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ctrl-id { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--gold); }
+.ctrl-title { font-size: 14px; font-weight: 600; color: var(--text-1); flex: 1; }
+.verdict-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 100px; text-transform: uppercase; }
+.verdict-met { background: var(--success-soft); color: var(--success); }
+.verdict-partial { background: var(--warning-soft); color: var(--warning); }
+.verdict-missing { background: var(--danger-soft); color: var(--danger); }
+.ctrl-quote { background: rgba(59, 130, 246, 0.04); border-left: 3px solid var(--gold); padding: 10px 14px; font-style: italic; font-size: 13px; color: var(--text-2); margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+.ctrl-reason { font-size: 13px; color: var(--text-3); line-height: 1.5; }
+
+/* ── History View ── */
+#view-history .inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.history-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(16px);
+}
+.history-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+.hcard-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.hcard-filename { font-size: 14px; font-weight: 600; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.hcard-score { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
+.hcard-date { font-size: 11px; color: var(--text-4); margin-top: 12px; }

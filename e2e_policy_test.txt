@@ -1,0 +1,6 @@
+ACCESS CONTROL & DATA PROTECTION POLICY 2026
+Section 1: Access Control Matrix
+All corporate system access must enforce role-based access control (RBAC) and least privilege principles. Multi-factor authentication (MFA) is mandatory for all remote access and administrative portals. Password minimum length is 12 characters with quarterly rotation.
+
+Section 2: Data Protection & Consent Management
+Data fiduciaries must obtain verifiable user consent before processing personal data. Users retain the right to withdraw consent at any time through the customer portal settings. Data retention is limited to 2 years post-account closure. Incident response drills are conducted bi-annually.

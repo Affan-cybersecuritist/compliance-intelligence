@@ -1,0 +1,87 @@
+Northbridge Retail Solutions — Information Security & Data Protection Policy
+
+1. Governance and Ownership
+Keeping our systems and customer information safe is a standing commitment of the
+leadership team, not a side project for IT. Every year, the executive committee signs
+off on a written statement of how we approach information risk, and that statement is
+shared with every employee during their first week and again whenever it changes.
+Day-to-day ownership sits with named individuals across engineering, operations, and
+customer support, so that no single security topic is left as "someone else's job."
+
+2. Asset and Information Handling
+We keep a running inventory of the laptops, servers, cloud accounts, and databases
+that hold company or customer information, along with who is responsible for each
+one. Information is sorted into four sensitivity bands — Public, Internal, Confidential,
+and Restricted — and handling rules (who can view it, how it can be shared, when it
+must be deleted) follow from that sorting rather than being decided case by case.
+
+3. Account Access and Authentication
+Employees are granted only the system access their specific role requires, and nothing
+more. Every login to a company system, without exception, passes through a second
+identity check beyond just a password. A quarterly review compares each person's
+access against their current job duties, and anything that no longer lines up is pulled
+back the same week it's found. When someone leaves the company, their access is cut
+off before their final day, not after.
+
+4. Protecting Data at Rest and In Transit
+Customer records, payment details, and internal financial data are scrambled using
+industry-recognized algorithms both while sitting in our databases and while moving
+across networks, so that the information is unreadable to anyone without the proper
+digital keys. Those keys are generated, rotated on a fixed schedule, and stored
+separately from the data they protect, with access limited to a small group within the
+security operations team.
+
+5. Vendors and Outside Service Providers
+Before any outside company is given access to our systems or data, they go through a
+security review matched to the sensitivity of what they'll touch. The agreements we
+sign with them spell out exactly what security measures are expected, and larger or
+higher-risk vendors are checked in on at least once a year to confirm they're still
+meeting those expectations.
+
+6. Preparing People, Not Just Systems
+New hires spend part of their first month learning how to spot phishing attempts,
+handle sensitive data correctly, and choose strong passwords, through a short course
+they must complete and pass before receiving full system access. Everyone repeats a
+refresher at least once a year. Employees who repeatedly ignore these practices go
+through a documented conversation with their manager and HR, escalating if the
+pattern continues.
+
+7. Working Outside the Office
+Staff working from home or while traveling must connect through the company's secure
+remote-access tunnel, and are not permitted to open sensitive customer or financial
+records on personal phones, tablets, or laptops that IT hasn't configured and approved.
+
+8. Keeping the Business Running
+Backups of every production database run automatically each night and are stored in a
+separate physical location from the original systems. Once a quarter, the operations
+team actually restores a sample backup to confirm it works, rather than assuming it
+does. A written continuity plan describes how the company would keep serving
+customers through a major outage, and that plan is exercised in a tabletop walkthrough
+twice a year.
+
+9. When Something Goes Wrong
+Any employee who notices something that looks like a security problem — a lost laptop,
+a suspicious email, unexpected account activity — reports it to the security inbox
+immediately, and the on-call security lead begins looking into it within the hour.
+Once resolved, the team writes up what happened and what will change to make it less
+likely to happen again.
+
+10. Physical Premises
+Our offices use badge-controlled entry, and visitors must be signed in and escorted at
+all times. Screens lock automatically after a short period of inactivity, and staff are
+expected to clear sensitive papers from their desks before leaving for the day.
+
+11. Being Transparent With Customers About Their Data
+When someone signs up for our service, we tell them plainly what personal information
+we're collecting and why, before they hand any of it over — not buried in a document
+they'll never read. Customers can ask us at any time what we hold about them, request
+that it be corrected if it's wrong, or ask us to delete it, and we aim to act on those
+requests within a reasonable window. Where we rely on a customer's permission to use
+their data for something like marketing, saying yes is a genuinely separate choice from
+signing up for the service itself, and taking that permission back is just as easy as
+giving it.
+
+12. Handling Complaints About Data Use
+Customers who feel their data hasn't been handled properly can raise it with our
+support team, and we track these separately from ordinary product complaints so they
+get looked at by someone with the right context.
