@@ -144,14 +144,21 @@
           </div>
           <div class="face-verify-box">
             <video id="face-video" class="face-verify-video" autoplay playsinline muted></video>
+            <canvas id="face-canvas" class="face-verify-canvas"></canvas>
             <div class="face-hud-overlay">
               <div class="face-reticle"></div>
               <div class="face-scan-line"></div>
             </div>
           </div>
           <div id="face-status" class="face-status-text">Initializing WebCam camera stream...</div>
+          <div id="face-debug-console" class="face-debug-console"></div>
+          <div id="face-audit-report" class="face-audit-report" style="display:none"></div>
           <div class="scan-actions">
             <button type="button" class="btn-primary" id="btn-scan-face" disabled>Loading face recognition models...</button>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <button type="button" class="btn-ghost" id="btn-reset-face" style="flex:1;font-size:12px;padding:8px 12px;border:1px solid rgba(255,255,255,0.15)">Reset Enrolled Face</button>
+              <button type="button" class="btn-ghost" id="btn-logout-face" style="flex:1;font-size:12px;padding:8px 12px;border:1px solid rgba(248,113,113,0.3);color:var(--danger)">Sign Out & Switch User</button>
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import pytest
 
-from app.services.document_parser import chunk_text, extract_text
+from app.services.retrieval.parser import chunk_text, extract_text
 
 
 def test_empty_text_returns_no_chunks():

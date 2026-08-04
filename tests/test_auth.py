@@ -1,5 +1,6 @@
 import pytest
-from app.services import auth, storage
+from app.services.auth import auth
+from app.services.history import storage
 
 
 def test_password_strength_validation():
@@ -90,9 +91,11 @@ def test_face_enrollment_then_verification(monkeypatch):
     user = auth.register_user(uname, f"{uname}@example.com", "FaceP@ss123")
 
     # No descriptor on file yet -> the first scan enrolls it, not "verifies" it.
-    descriptor_a = [0.1] * auth.FACE_DESCRIPTOR_LENGTH
+    descriptor_a = [0.1 if i % 2 == 0 else -0.1 for i in range(auth.FACE_DESCRIPTOR_LENGTH)]
     first = auth.verify_or_enroll_face(user["user_id"], descriptor_a)
-    assert first == {"match": True, "enrolled_now": True, "distance": None}
+    assert first["match"] is True
+    assert first["enrolled_now"] is True
+    assert first["distance"] is None
 
     # The same face scanned again matches the now-enrolled descriptor.
     second = auth.verify_or_enroll_face(user["user_id"], descriptor_a)
@@ -101,7 +104,7 @@ def test_face_enrollment_then_verification(monkeypatch):
     assert second["distance"] == 0.0
 
     # A clearly different face is rejected.
-    descriptor_b = [0.9] * auth.FACE_DESCRIPTOR_LENGTH
+    descriptor_b = [-0.1 if i % 2 == 0 else 0.1 for i in range(auth.FACE_DESCRIPTOR_LENGTH)]
     third = auth.verify_or_enroll_face(user["user_id"], descriptor_b)
     assert third["match"] is False
     assert third["enrolled_now"] is False
@@ -125,11 +128,25 @@ def test_face_verification_is_isolated_per_account():
     u1 = auth.register_user(f"faceuser1_{ts}", f"faceuser1_{ts}@example.com", "FaceP@ss123")
     u2 = auth.register_user(f"faceuser2_{ts}", f"faceuser2_{ts}@example.com", "FaceP@ss123")
 
-    descriptor_1 = [0.2] * auth.FACE_DESCRIPTOR_LENGTH
-    descriptor_2 = [0.8] * auth.FACE_DESCRIPTOR_LENGTH
+    descriptor_1 = [0.2 if i < 64 else -0.2 for i in range(auth.FACE_DESCRIPTOR_LENGTH)]
+    descriptor_2 = [-0.2 if i < 64 else 0.2 for i in range(auth.FACE_DESCRIPTOR_LENGTH)]
     auth.verify_or_enroll_face(u1["user_id"], descriptor_1)  # enrolls u1's own face
     auth.verify_or_enroll_face(u2["user_id"], descriptor_2)  # enrolls u2's own, distinct face
 
     # u1's face must not pass as u2.
     cross_check = auth.verify_or_enroll_face(u2["user_id"], descriptor_1)
     assert cross_check["match"] is False
+
+
+def test_reset_face_descriptor():
+    import time
+    ts = int(time.time() * 1000)
+    uname = f"resetuser_{ts}"
+    user = auth.register_user(uname, f"{uname}@example.com", "FaceP@ss123")
+
+    desc = [0.1] * auth.FACE_DESCRIPTOR_LENGTH
+    auth.verify_or_enroll_face(user["user_id"], desc)
+    assert auth.get_face_descriptor(user["user_id"]) is not None
+
+    auth.reset_face_descriptor(user["user_id"])
+    assert auth.get_face_descriptor(user["user_id"]) is None

@@ -1,17 +1,18 @@
-from app.services.report import build_dpdp_gap_analysis, build_report
+from app.services.reporting.report import build_dpdp_gap_analysis, build_report
+from app.models.domain import ComplianceResult, Control
 
 
 def _result(control_id, verdict, confidence=0.8, theme="Organizational"):
-    return {
-        "control_id": control_id,
-        "control_name": control_id,
-        "theme": theme,
-        "framework": "ISO27001",
-        "verdict": verdict,
-        "confidence": confidence,
-        "quoted_evidence": "some quote" if verdict != "Missing" else None,
-        "reasoning": "because",
-    }
+    return ComplianceResult(
+        control_id=control_id,
+        control_name=control_id,
+        theme=theme,
+        framework="ISO27001",
+        verdict=verdict,
+        confidence=confidence,
+        quoted_evidence="some quote" if verdict != "Missing" else None,
+        reasoning="because",
+    )
 
 
 def test_build_report_empty_results():
@@ -53,9 +54,9 @@ def test_build_report_gaps_sorted_by_confidence():
 
 def test_dpdp_gap_analysis_excludes_overlapping_controls():
     dpdp_controls = [
-        {"id": "DPDP-1", "overlap": "unique"},
-        {"id": "DPDP-2", "overlap": "overlaps"},
-        {"id": "DPDP-3", "overlap": "partial"},
+        Control(id="DPDP-1", name="1", description="desc", overlap="unique"),
+        Control(id="DPDP-2", name="2", description="desc", overlap="overlaps"),
+        Control(id="DPDP-3", name="3", description="desc", overlap="partial"),
     ]
     results = [
         _result("DPDP-1", "Missing"),

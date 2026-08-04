@@ -1,6 +1,6 @@
 import pytest
 
-from app.services.retriever import EmbeddingRetriever, TfidfRetriever, get_retriever
+from app.services.retrieval.retriever import EmbeddingRetriever, TfidfRetriever, get_retriever
 
 
 def test_tfidf_retriever_raises_on_empty_chunks():

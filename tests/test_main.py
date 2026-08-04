@@ -2,8 +2,8 @@ import io
 
 from fastapi.testclient import TestClient
 
-from app.main import MAX_UPLOAD_BYTES, app
-
+from app.core.config import settings
+from app.main import app
 client = TestClient(app)
 
 
@@ -17,7 +17,7 @@ def test_health_check():
 
 
 def test_analyze_rejects_oversized_upload():
-    oversized = io.BytesIO(b"x" * (MAX_UPLOAD_BYTES + 1))
+    oversized = io.BytesIO(b"x" * (settings.MAX_UPLOAD_BYTES + 1))
     response = client.post("/analyze", files=[("files", ("big.txt", oversized, "text/plain"))])
     assert response.status_code == 400
     assert "too large" in response.json()["detail"].lower()
@@ -92,9 +92,12 @@ def test_verify_face_enrolls_then_rejects_a_different_face():
     token = _register_and_login(f"enrollUser{int(time.time() * 1000)}")
     headers = {"Authorization": f"Bearer {token}"}
 
+    desc1 = [0.15 if i % 2 == 0 else -0.15 for i in range(128)]
+    desc2 = [-0.15 if i % 2 == 0 else 0.15 for i in range(128)]
+
     enroll_resp = client.post(
         "/auth/verify-face",
-        json={"face_descriptor": [0.15] * 128},
+        json={"face_descriptor": desc1},
         headers=headers,
     )
     assert enroll_resp.status_code == 200
@@ -102,7 +105,7 @@ def test_verify_face_enrolls_then_rejects_a_different_face():
 
     same_face_resp = client.post(
         "/auth/verify-face",
-        json={"face_descriptor": [0.15] * 128},
+        json={"face_descriptor": desc1},
         headers=headers,
     )
     assert same_face_resp.status_code == 200
@@ -110,7 +113,7 @@ def test_verify_face_enrolls_then_rejects_a_different_face():
 
     different_face_resp = client.post(
         "/auth/verify-face",
-        json={"face_descriptor": [0.95] * 128},
+        json={"face_descriptor": desc2},
         headers=headers,
     )
     assert different_face_resp.status_code == 401
@@ -124,3 +127,22 @@ def test_verify_face_requires_valid_session():
         headers={"Authorization": "Bearer not-a-real-token"},
     )
     assert response.status_code == 401
+
+
+def test_reset_face_endpoint():
+    import time
+    token = _register_and_login(f"resetEndpointUser{int(time.time() * 1000)}")
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Enroll initial face
+    client.post("/auth/verify-face", json={"face_descriptor": [0.2] * 128}, headers=headers)
+
+    # Call reset endpoint
+    reset_resp = client.post("/auth/reset-face", headers=headers)
+    assert reset_resp.status_code == 200
+    assert reset_resp.json()["status"] == "ok"
+
+    # Verify that next scan is treated as a new enrollment (enrolled_now is True)
+    re_enroll_resp = client.post("/auth/verify-face", json={"face_descriptor": [0.5] * 128}, headers=headers)
+    assert re_enroll_resp.status_code == 200
+    assert re_enroll_resp.json()["enrolled_now"] is True

@@ -1,4 +1,4 @@
-from app.services import storage
+from app.services.history import storage
 
 
 def test_save_and_get_run(tmp_path, monkeypatch):

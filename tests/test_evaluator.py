@@ -1,6 +1,9 @@
 import pytest
 
-from app.services.evaluator import AnthropicProvider, ControlEvaluator, ProviderUnavailableError, _build_provider
+from app.services.compliance.evaluator import ControlEvaluator
+from app.services.llm.provider import AnthropicProvider, get_llm_provider as _build_provider
+from app.core.exceptions import ProviderUnavailableError
+from app.models.domain import Control
 
 
 def test_anthropic_provider_requires_api_key(monkeypatch):
@@ -77,6 +80,8 @@ def _evaluator_with_fake_provider(response_text):
     ev = ControlEvaluator.__new__(ControlEvaluator)
     ev.provider_name = "fake"
     ev.provider = FakeProvider(response_text)
+    from app.core.metrics import MetricsTracker
+    ev.metrics = MetricsTracker()
     return ev
 
 
@@ -86,7 +91,7 @@ async def test_evaluate_control_downgrades_fabricated_quote_to_missing():
         '"quoted_evidence": "This text is not in the document.", "reasoning": "because"}'
     )
     ev = _evaluator_with_fake_provider(fake_json)
-    control = {"id": "A.1", "name": "Test control", "theme": "Test", "description": "desc"}
+    control = Control(id="A.1", name="Test control", theme="Test", description="desc")
 
     result = await ev.evaluate_control(
         control, ["The actual document text says something else entirely."], framework="ISO27001"
@@ -103,7 +108,7 @@ async def test_evaluate_control_keeps_verified_quote():
         '"quoted_evidence": "the real sentence", "reasoning": "because"}'
     )
     ev = _evaluator_with_fake_provider(fake_json)
-    control = {"id": "A.1", "name": "Test control", "theme": "Test", "description": "desc"}
+    control = Control(id="A.1", name="Test control", theme="Test", description="desc")
 
     result = await ev.evaluate_control(
         control, ["Context before. the real sentence. Context after."], framework="ISO27001"
