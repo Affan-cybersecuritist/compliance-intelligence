@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     ANTHROPIC_MODEL: str = "claude-sonnet-4-6"
     OLLAMA_MODEL: str = os.environ.get("OLLAMA_MODEL", "llama3.2")
     ANTHROPIC_API_KEY: str | None = os.environ.get("ANTHROPIC_API_KEY")
+    GROQ_MODEL: str = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+    GROQ_API_KEY: str | None = os.environ.get("GROQ_API_KEY")
 
     # Retrieval Settings
     RETRIEVAL_METHOD: str = os.environ.get("RETRIEVAL_METHOD", "hybrid")

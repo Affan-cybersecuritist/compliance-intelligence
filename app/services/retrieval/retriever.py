@@ -63,7 +63,7 @@ class EmbeddingRetriever:
 
 class HybridRetriever:
     """Reciprocal-rank fusion of embeddings and TF-IDF: embeddings catch paraphrase, TF-IDF catches
-    exact terms. On the labelled policy it surfaces the supporting sentence more often than either alone (docs/EVAL.md)."""
+    exact terms. On the labelled policy it surfaces the supporting sentence more often than either alone (docs/EVAL_ollama.md)."""
 
     def __init__(self):
         self.parts = (EmbeddingRetriever(), TfidfRetriever())

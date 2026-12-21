@@ -21,11 +21,18 @@ An AI-powered workspace for security policy gap analysis. Upload a policy docume
 
 ## Measured accuracy
 
-Checked against 49 hand-labelled controls on a deliberately paraphrased policy ([docs/EVAL.md](docs/EVAL.md), reproduce with `python eval/run_eval.py --llm ollama`). With the local `qwen2.5:7b`:
+Checked against 49 hand-labelled controls (30 the policy covers, 19 it doesn't) on a deliberately paraphrased policy. Reproduce with `python eval/run_eval.py --llm ollama|groq|anthropic`; full tables in [docs/EVAL_ollama.md](docs/EVAL_ollama.md) and [docs/EVAL_groq.md](docs/EVAL_groq.md).
 
-- **It never credited a control the policy doesn't cover** (0 of 19), so the gap list can be trusted not to hide real gaps.
-- **It under-credits: it missed 16 of 30 controls the policy does cover**, mostly by marking them Missing. In 11 of those 16 the supporting sentence was in the prompt and the small model didn't read it as satisfying the control. Expect a gap list longer than reality. A stronger model (`provider=anthropic`) is the lever; the eval will measure it.
-- Exact agreement with the labels is about 50%. The labels were drafted by me and have **not** been reviewed by a GRC practitioner; they are plain JSON in `eval/` for you to correct.
+| Model | Agrees with labels | Covered controls missed | False credit on uncovered |
+|---|---|---|---|
+| `qwen2.5:7b` (local, free) | 51% | 16 of 30 | 0 of 19 |
+| `openai/gpt-oss-20b` (Groq) | 76% | 6 of 30 | 1 of 19 |
+
+- **Model size is the main lever.** With the 7B model, in 11 of its 16 misses the supporting sentence was in the prompt and it didn't read it as satisfying the control. The larger model misses far fewer, at the cost of one false credit (A.5.35, independent review) and some over-crediting of partial controls.
+- **The quote guardrail did real work with the larger model:** it overrode 3 verdicts whose quoted evidence wasn't in the excerpts.
+- Retrieval still caps what any model can do: the supporting sentence reaches the prompt for 25 of 30 covered controls.
+- Not run yet: Claude (no Anthropic key was available) and `gpt-oss-120b` (hit Groq's free-tier daily limit).
+- The labels were drafted by me and have **not** been reviewed by a GRC practitioner; they are plain JSON in `eval/` for you to correct. 49 controls on one policy is a small sample.
 
 ## Quick start
 
@@ -187,6 +194,7 @@ Policy document (PDF / DOCX / TXT)
 | `RETRIEVAL_METHOD` | `hybrid` | `hybrid`, `embeddings` or `tfidf` |
 | `COMPLIANCE_SECRET_KEY` | random, saved beside the DB | Signs session tokens; set it in production |
 | `ANTHROPIC_API_KEY` | — | Required only if `provider=anthropic` |
+| `GROQ_API_KEY` / `GROQ_MODEL` | — / `openai/gpt-oss-120b` | For `provider=groq`; excerpts are sent to Groq |
 
 ---
 
@@ -214,7 +222,7 @@ pytest
 │       ├── history/             # SQLite run history
 │       └── auth/, biometrics/   # accounts and optional face check
 ├── data/                        # ISO 27001 + DPDP control lists, sample policies
-├── eval/                        # hand-labelled gold set + run_eval.py (writes docs/EVAL.md)
+├── eval/                        # hand-labelled gold set + run_eval.py (writes docs/EVAL_ollama.md)
 ├── frontend/                    # vanilla JS UI
 └── tests/                       # pytest suite (no live LLM calls)
 ```
@@ -227,7 +235,7 @@ pytest
 
 **DPDP controls are not legal advice.** The checklist was verified (2026-07-23) against DPDP Rules 2025 (notified November 14, 2025 in the Gazette of India). Phased enforcement — most substantive DPDP obligations reach full enforcement around May 2027, not immediately. Sources: [PIB notification](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014), [SCC Online key highlights](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/).
 
-**Retrieval matters more than this README used to say.** On a labelled paraphrased policy, TF-IDF put the supporting sentence in front of the model for 16 of 30 supported controls, embeddings 23, hybrid 25 (see [docs/EVAL.md](docs/EVAL.md)). An earlier A/B test here called it a wash; that test had no ground truth. The hybrid default is tuned on that same small set, so treat the gap as indicative.
+**Retrieval matters more than this README used to say.** On a labelled paraphrased policy, TF-IDF put the supporting sentence in front of the model for 16 of 30 supported controls, embeddings 23, hybrid 25 (see [docs/EVAL_ollama.md](docs/EVAL_ollama.md)). An earlier A/B test here called it a wash; that test had no ground truth. The hybrid default is tuned on that same small set, so treat the gap as indicative.
 
 **The guardrail stops fabrication; it doesn't guarantee topical relevance.** A model can quote a real, verbatim sentence that's simply about the wrong topic. This is a known limitation of the top-k retrieval approach at small scale.
 
