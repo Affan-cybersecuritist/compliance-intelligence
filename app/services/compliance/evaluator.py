@@ -149,7 +149,7 @@ Evaluate whether this control is Met, Partially Met, or Missing based ONLY on th
         for control in controls:
             
             start_time = asyncio.get_event_loop().time()
-            chunks = retriever.get_relevant_chunks(control.description, top_k=top_k)
+            chunks = retriever.get_relevant_chunks(f"{control.name}. {control.description}", top_k=top_k)
             retrieval_time = (asyncio.get_event_loop().time() - start_time) * 1000
             self.metrics.add_time("retrieval_latency_ms", retrieval_time)
             
