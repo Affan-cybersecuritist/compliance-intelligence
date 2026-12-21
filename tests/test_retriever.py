@@ -57,3 +57,14 @@ def test_embedding_retriever_finds_relevant_chunk():
     results = r.get_relevant_chunks("Access control and authentication requirements", top_k=1)
     assert results
     assert "authentication" in results[0]
+
+
+def test_hybrid_fuses_both_retrievers_and_respects_top_k():
+    from app.services.retrieval.retriever import HybridRetriever
+    chunks = ["Staff must use multi-factor authentication for every login.",
+              "Backups of production databases run nightly offsite.",
+              "Visitors wear badges and are escorted in the office."]
+    r = HybridRetriever()
+    r.index_chunks(chunks)
+    out = r.get_relevant_chunks("authentication for logins", top_k=2)
+    assert out[0] == chunks[0] and len(out) <= 2

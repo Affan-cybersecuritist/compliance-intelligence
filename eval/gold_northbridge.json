@@ -1,0 +1,252 @@
+{
+ "policy": "data/sample_policy_extended.txt",
+ "labelled_by": "drafted by Claude from the policy text, NOT yet reviewed by a GRC practitioner; edit labels freely",
+ "note": "marker = phrase from the sentence that supports the control; used to check retrieval, not the verdict. DPDP-11 is a deliberate trap: the policy covers internal incident reporting but not notifying the Board or affected people.",
+ "items": [
+  {
+   "control": "A.5.1",
+   "label": "Met",
+   "marker": "signs off on a written statement"
+  },
+  {
+   "control": "A.5.2",
+   "label": "Met",
+   "marker": "named individuals"
+  },
+  {
+   "control": "A.5.9",
+   "label": "Met",
+   "marker": "running inventory"
+  },
+  {
+   "control": "A.5.12",
+   "label": "Met",
+   "marker": "four sensitivity bands"
+  },
+  {
+   "control": "A.5.15",
+   "label": "Met",
+   "marker": "only the system access"
+  },
+  {
+   "control": "A.5.18",
+   "label": "Met",
+   "marker": "quarterly review compares"
+  },
+  {
+   "control": "A.8.5",
+   "label": "Met",
+   "marker": "second identity check"
+  },
+  {
+   "control": "A.8.24",
+   "label": "Met",
+   "marker": "digital keys"
+  },
+  {
+   "control": "A.5.19",
+   "label": "Met",
+   "marker": "security review matched"
+  },
+  {
+   "control": "A.5.20",
+   "label": "Met",
+   "marker": "agreements we sign"
+  },
+  {
+   "control": "A.5.22",
+   "label": "Met",
+   "marker": "checked in on at least once a year"
+  },
+  {
+   "control": "A.6.3",
+   "label": "Met",
+   "marker": "learning how to spot phishing"
+  },
+  {
+   "control": "A.6.4",
+   "label": "Met",
+   "marker": "documented conversation"
+  },
+  {
+   "control": "A.6.7",
+   "label": "Met",
+   "marker": "secure remote-access tunnel"
+  },
+  {
+   "control": "A.8.13",
+   "label": "Met",
+   "marker": "Backups of every production"
+  },
+  {
+   "control": "A.5.30",
+   "label": "Met",
+   "marker": "written continuity plan"
+  },
+  {
+   "control": "A.6.8",
+   "label": "Met",
+   "marker": "security inbox"
+  },
+  {
+   "control": "A.5.27",
+   "label": "Met",
+   "marker": "writes up what happened"
+  },
+  {
+   "control": "A.7.2",
+   "label": "Met",
+   "marker": "badge-controlled"
+  },
+  {
+   "control": "A.7.7",
+   "label": "Met",
+   "marker": "Screens lock"
+  },
+  {
+   "control": "A.8.1",
+   "label": "Partially Met",
+   "marker": "personal phones"
+  },
+  {
+   "control": "A.5.29",
+   "label": "Partially Met",
+   "marker": "written continuity plan"
+  },
+  {
+   "control": "A.5.24",
+   "label": "Partially Met",
+   "marker": "on-call security lead"
+  },
+  {
+   "control": "A.5.26",
+   "label": "Partially Met",
+   "marker": "on-call security lead"
+  },
+  {
+   "control": "DPDP-1",
+   "label": "Met",
+   "marker": "tell them plainly"
+  },
+  {
+   "control": "DPDP-2",
+   "label": "Met",
+   "marker": "genuinely separate choice"
+  },
+  {
+   "control": "DPDP-3",
+   "label": "Met",
+   "marker": "just as easy as"
+  },
+  {
+   "control": "DPDP-5",
+   "label": "Met",
+   "marker": "what we hold about them"
+  },
+  {
+   "control": "DPDP-6",
+   "label": "Met",
+   "marker": "corrected if it's wrong"
+  },
+  {
+   "control": "DPDP-7",
+   "label": "Met",
+   "marker": "raise it with our support team"
+  },
+  {
+   "control": "A.5.7",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.7",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.8",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.15",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.16",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.17",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.28",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.25",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.32",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.6.1",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.5.5",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.7.11",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.8.23",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "A.5.35",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "DPDP-11",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "DPDP-14",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "DPDP-17",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "DPDP-19",
+   "label": "Missing",
+   "marker": null
+  },
+  {
+   "control": "DPDP-21",
+   "label": "Missing",
+   "marker": null
+  }
+ ]
+}

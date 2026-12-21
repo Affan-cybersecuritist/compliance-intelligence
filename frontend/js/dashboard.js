@@ -197,10 +197,9 @@ function setupAnalyzeButton() {
       if (fws.length === 0) fws.push('iso27001');
 
       const providerVal = document.querySelector('input[name="provider"]:checked')?.value || 'ollama';
-      const retrievalRaw = document.querySelector('input[name="retrieval"]:checked')?.value || 'embeddings';
-      // The UI's "BM25 Keyword" option maps to the backend's TF-IDF retriever —
-      // app/services/retriever.py only understands 'tfidf' or 'embeddings'.
-      const retrievalVal = retrievalRaw === 'keyword' ? 'tfidf' : 'embeddings';
+      const retrievalRaw = document.querySelector('input[name="retrieval"]:checked')?.value || 'hybrid';
+      // The UI's "TF-IDF Keyword" option is the backend's 'tfidf'; the others pass through.
+      const retrievalVal = retrievalRaw === 'keyword' ? 'tfidf' : retrievalRaw;
       const scanDepth = document.querySelector('input[name="scan-depth"]:checked')?.value || 'full';
 
       // frameworks/provider/retrieval_method are plain query params on the FastAPI
@@ -403,6 +402,7 @@ function renderResults(data, filename) {
 }
 
 const RETRIEVAL_EXPLAINERS = {
+  hybrid: 'Embeddings plus TF-IDF, fused by rank — catches both paraphrase and exact terms. Found the supporting sentence most often in our labelled test (see docs/EVAL.md).',
   embeddings: 'Semantic search via a local sentence-transformer (all-MiniLM-L6-v2) — matches meaning, not just shared words.',
   tfidf: 'Keyword-based TF-IDF + cosine similarity (scikit-learn) — fast, fully local, matches shared vocabulary.',
 };
@@ -424,7 +424,7 @@ function renderAnalysisInfo(data, isDemo) {
 
   const totalControls = (data.reports?.iso27001?.total_controls || 0) + (data.reports?.dpdp?.total_controls || 0);
   const provider = data.llm_provider_used || 'ollama';
-  const retrieval = data.retrieval_method_used || 'embeddings';
+  const retrieval = data.retrieval_method_used || 'hybrid';
 
   const rows = [
     ['Model', `${escapeHtml(provider)} — ${escapeHtml(PROVIDER_EXPLAINERS[provider] || '')}`],

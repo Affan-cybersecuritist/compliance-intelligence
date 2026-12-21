@@ -61,13 +61,34 @@ class EmbeddingRetriever:
         
         return [self.chunks[i] for i in ranked_indices if similarities[i] > 0.20]
 
+class HybridRetriever:
+    """Reciprocal-rank fusion of embeddings and TF-IDF: embeddings catch paraphrase, TF-IDF catches
+    exact terms. On the labelled policy it surfaces the supporting sentence more often than either alone (docs/EVAL.md)."""
+
+    def __init__(self):
+        self.parts = (EmbeddingRetriever(), TfidfRetriever())
+
+    def index_chunks(self, chunks: list[str]) -> None:
+        for r in self.parts:
+            r.index_chunks(chunks)
+
+    def get_relevant_chunks(self, query: str, top_k: int = 3) -> list[str]:
+        score: dict[str, float] = {}
+        for r in self.parts:
+            for rank, chunk in enumerate(r.get_relevant_chunks(query, top_k=6)):
+                score[chunk] = score.get(chunk, 0.0) + 1.0 / (60 + rank)
+        return sorted(score, key=score.get, reverse=True)[:top_k]
+
+
 def get_retriever(method: str | None = None):
     method = (method or settings.RETRIEVAL_METHOD).lower()
     if method == "tfidf":
         retriever = TfidfRetriever()
     elif method == "embeddings":
         retriever = EmbeddingRetriever()
+    elif method == "hybrid":
+        retriever = HybridRetriever()
     else:
-        raise ValueError(f"Unknown RETRIEVAL_METHOD: {method!r} (expected 'tfidf' or 'embeddings')")
+        raise ValueError(f"Unknown RETRIEVAL_METHOD: {method!r} (expected 'tfidf', 'embeddings' or 'hybrid')")
     retriever.method_name = method
     return retriever

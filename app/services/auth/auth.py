@@ -10,14 +10,29 @@ import base64
 import hashlib
 import hmac
 import json
+import os
 import re
+import secrets
 import sqlite3
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent.parent.parent / "history.db"
-SECRET_KEY = "antigravity_compliance_intelligence_secret_key_2026"
+
+
+def _load_secret() -> str:
+    """COMPLIANCE_SECRET_KEY if set, else a random key generated once and kept beside the DB."""
+    env = os.environ.get("COMPLIANCE_SECRET_KEY")
+    if env:
+        return env
+    path = DB_PATH.with_name(".session_secret")
+    if not path.exists():
+        path.write_text(secrets.token_hex(32))
+    return path.read_text().strip()
+
+
+SECRET_KEY = _load_secret()
 
 
 def _get_connection() -> sqlite3.Connection:
@@ -85,7 +100,7 @@ def validate_email(email: str) -> bool:
 def hash_password(password: str, salt: str | None = None) -> tuple[str, str]:
     """Hashes a password with PBKDF2-HMAC-SHA256 and a random salt."""
     if salt is None:
-        salt = hashlib.sha256(str(time.time()).encode() + hashlib.sha256(password.encode()).digest()).hexdigest()[:16]
+        salt = secrets.token_hex(8)
     key = hashlib.pbkdf2_hmac(
         "sha256",
         password.encode("utf-8"),

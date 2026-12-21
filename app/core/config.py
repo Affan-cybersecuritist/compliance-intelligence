@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     ANTHROPIC_API_KEY: str | None = os.environ.get("ANTHROPIC_API_KEY")
 
     # Retrieval Settings
-    RETRIEVAL_METHOD: str = os.environ.get("RETRIEVAL_METHOD", "embeddings")
+    RETRIEVAL_METHOD: str = os.environ.get("RETRIEVAL_METHOD", "hybrid")
     EMBEDDING_MODEL: str = os.environ.get("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
     CHUNK_SIZE: int = 800
     

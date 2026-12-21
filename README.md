@@ -19,6 +19,14 @@ An AI-powered workspace for security policy gap analysis. Upload a policy docume
 
 ---
 
+## Measured accuracy
+
+Checked against 49 hand-labelled controls on a deliberately paraphrased policy ([docs/EVAL.md](docs/EVAL.md), reproduce with `python eval/run_eval.py --llm ollama`). With the local `qwen2.5:7b`:
+
+- **It never credited a control the policy doesn't cover** (0 of 19), so the gap list can be trusted not to hide real gaps.
+- **It under-credits: it missed 16 of 30 controls the policy does cover**, mostly by marking them Missing. In 11 of those 16 the supporting sentence was in the prompt and the small model didn't read it as satisfying the control. Expect a gap list longer than reality. A stronger model (`provider=anthropic`) is the lever; the eval will measure it.
+- Exact agreement with the labels is about 50%. The labels were drafted by me and have **not** been reviewed by a GRC practitioner; they are plain JSON in `eval/` for you to correct.
+
 ## Quick start
 
 ```bash
@@ -176,7 +184,8 @@ Policy document (PDF / DOCX / TXT)
 |---|---|---|
 | `LLM_PROVIDER` | `ollama` | Default provider |
 | `OLLAMA_MODEL` | `llama3.2` | Ollama model name |
-| `RETRIEVAL_METHOD` | `embeddings` | Default retrieval method |
+| `RETRIEVAL_METHOD` | `hybrid` | `hybrid`, `embeddings` or `tfidf` |
+| `COMPLIANCE_SECRET_KEY` | random, saved beside the DB | Signs session tokens; set it in production |
 | `ANTHROPIC_API_KEY` | — | Required only if `provider=anthropic` |
 
 ---
@@ -187,7 +196,7 @@ Policy document (PDF / DOCX / TXT)
 pytest
 ```
 
-43 tests. No Ollama or network connection needed — LLM calls use a `FakeProvider`.
+61 tests. No Ollama or network connection needed — LLM calls use a `FakeProvider`.
 
 ---
 
@@ -195,24 +204,19 @@ pytest
 
 ```
 ├── app/
-│   ├── main.py                  # FastAPI app, all endpoints
+│   ├── main.py                  # FastAPI app
+│   ├── api/routes/              # analyze, auth, history
 │   └── services/
-│       ├── document_parser.py   # PDF/DOCX/TXT extraction + chunker
-│       ├── retriever.py         # TF-IDF and embedding retrieval
-│       ├── evaluator.py         # LLM evaluation + anti-hallucination guardrail
-│       ├── report.py            # Score aggregation + DPDP gap analysis
-│       └── storage.py           # SQLite run history
-├── data/
-│   ├── iso27001_controls.json   # 93 ISO 27001:2022 Annex A controls
-│   ├── dpdp_controls.json       # 25 DPDP Act 2023/Rules 2025 controls
-│   ├── sample_policy.txt        # Short test document
-│   └── sample_policy_extended.txt  # Longer test document (retrieval A/B testing)
-├── frontend/
-│   ├── index.html               # UI shell + all CSS
-│   └── js/app.js                # All JavaScript + anime.js animations
-├── tests/                       # pytest suite (43 tests, no live LLM calls)
-├── requirements.txt
-└── pytest.ini
+│       ├── retrieval/           # parser + chunker, TF-IDF / embeddings / hybrid retrievers
+│       ├── compliance/          # LLM evaluator + anti-hallucination guardrail
+│       ├── reporting/           # score aggregation + DPDP gap analysis
+│       ├── llm/                 # Ollama / Claude providers
+│       ├── history/             # SQLite run history
+│       └── auth/, biometrics/   # accounts and optional face check
+├── data/                        # ISO 27001 + DPDP control lists, sample policies
+├── eval/                        # hand-labelled gold set + run_eval.py (writes docs/EVAL.md)
+├── frontend/                    # vanilla JS UI
+└── tests/                       # pytest suite (no live LLM calls)
 ```
 
 ---
@@ -223,7 +227,7 @@ pytest
 
 **DPDP controls are not legal advice.** The checklist was verified (2026-07-23) against DPDP Rules 2025 (notified November 14, 2025 in the Gazette of India). Phased enforcement — most substantive DPDP obligations reach full enforcement around May 2027, not immediately. Sources: [PIB notification](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014), [SCC Online key highlights](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/).
 
-**Embeddings vs TF-IDF: it's a wash, not a clean win.** A/B testing on 93 controls across a realistic policy document found no consistent pattern of embeddings outperforming TF-IDF on paraphrased sections. The chunking fix (section-boundary awareness) had a larger effect on verdict quality than retrieval method. The honest finding: for these document sizes, model capability matters more than retrieval strategy.
+**Retrieval matters more than this README used to say.** On a labelled paraphrased policy, TF-IDF put the supporting sentence in front of the model for 16 of 30 supported controls, embeddings 23, hybrid 25 (see [docs/EVAL.md](docs/EVAL.md)). An earlier A/B test here called it a wash; that test had no ground truth. The hybrid default is tuned on that same small set, so treat the gap as indicative.
 
 **The guardrail stops fabrication; it doesn't guarantee topical relevance.** A model can quote a real, verbatim sentence that's simply about the wrong topic. This is a known limitation of the top-k retrieval approach at small scale.
 

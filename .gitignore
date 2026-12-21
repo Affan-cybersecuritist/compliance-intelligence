@@ -14,3 +14,4 @@ build/
 history.db
 .claude/
 
+.session_secret
