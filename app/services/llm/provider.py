@@ -68,10 +68,49 @@ class OllamaProvider(LLMProvider):
                 f"Ollama returned an error: {e}. Is the model '{self.model}' pulled?"
             ) from e
 
+class GroqProvider(LLMProvider):
+    """Groq's OpenAI-compatible endpoint: hosted open models, free tier, no extra dependency."""
+    URL = "https://api.groq.com/openai/v1/chat/completions"
+
+    def __init__(self, api_key: str | None = None):
+        self.key = api_key or settings.GROQ_API_KEY
+        if not self.key:
+            raise ProviderUnavailableError("Groq API key is missing. Set GROQ_API_KEY to use provider=groq.")
+        self.model = settings.GROQ_MODEL
+
+    async def complete(self, system: str, user: str) -> str:
+        body = {"model": self.model, "temperature": 0, "max_tokens": 1200,  # reasoning models spend part of this thinking
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        if "gpt-oss" in self.model:
+            body["reasoning_effort"] = "low"
+        try:
+            async with httpx.AsyncClient(timeout=30) as client:
+                for attempt in range(5):
+                    try:
+                        r = await client.post(self.URL, json=body, headers={"Authorization": f"Bearer {self.key}"})
+                    except httpx.TransportError:  # flaky connection: back off and retry
+                        if attempt == 4:
+                            raise
+                        await asyncio.sleep(2 ** attempt)
+                        continue
+                    if r.status_code != 429:  # free tier rate limit: wait as told, then retry
+                        break
+                    await asyncio.sleep(min(float(r.headers.get("retry-after", 2 ** attempt)), 20))
+            if r.status_code in (401, 403):
+                raise ProviderUnavailableError("Groq API key is invalid.")
+            r.raise_for_status()
+            return r.json()["choices"][0]["message"]["content"].strip()
+        except httpx.HTTPError as e:
+            raise ProviderUnavailableError(f"Could not get a response from Groq: {type(e).__name__}: {e}") from e
+
+
 def get_llm_provider(provider_name: str | None = None, api_key: str | None = None) -> tuple[str, LLMProvider]:
     name = (provider_name or settings.LLM_PROVIDER).lower()
     if name == "anthropic":
         return name, AnthropicProvider(api_key=api_key)
     if name == "ollama":
         return name, OllamaProvider()
-    raise ValueError(f"Unknown LLM provider: {name!r} (expected 'ollama' or 'anthropic')")
+    if name == "groq":
+        return name, GroqProvider(api_key=api_key)
+    raise ValueError(f"Unknown LLM provider: {name!r} (expected 'ollama', 'anthropic' or 'groq')")

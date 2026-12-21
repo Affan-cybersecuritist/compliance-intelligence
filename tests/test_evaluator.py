@@ -116,3 +116,11 @@ async def test_evaluate_control_keeps_verified_quote():
 
     assert result.verdict == "Met"
     assert result.quoted_evidence == "the real sentence"
+
+
+def test_groq_provider_requires_api_key(monkeypatch):
+    from app.core.config import settings
+    from app.services.llm.provider import GroqProvider
+    monkeypatch.setattr(settings, "GROQ_API_KEY", None)
+    with pytest.raises(ProviderUnavailableError):
+        GroqProvider(api_key=None)

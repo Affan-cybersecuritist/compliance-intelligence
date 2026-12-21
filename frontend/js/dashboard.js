@@ -402,13 +402,14 @@ function renderResults(data, filename) {
 }
 
 const RETRIEVAL_EXPLAINERS = {
-  hybrid: 'Embeddings plus TF-IDF, fused by rank — catches both paraphrase and exact terms. Found the supporting sentence most often in our labelled test (see docs/EVAL.md).',
+  hybrid: 'Embeddings plus TF-IDF, fused by rank — catches both paraphrase and exact terms. Found the supporting sentence most often in our labelled test (see docs/EVAL_ollama.md).',
   embeddings: 'Semantic search via a local sentence-transformer (all-MiniLM-L6-v2) — matches meaning, not just shared words.',
   tfidf: 'Keyword-based TF-IDF + cosine similarity (scikit-learn) — fast, fully local, matches shared vocabulary.',
 };
 const PROVIDER_EXPLAINERS = {
   ollama: 'Local LLM via Ollama, running on this machine. Free, no data leaves your network.',
   anthropic: "Anthropic's Claude API — used only when explicitly selected.",
+  groq: 'Groq-hosted open model (needs GROQ_API_KEY on the server). Your policy excerpts are sent to Groq.',
 };
 
 function renderAnalysisInfo(data, isDemo) {

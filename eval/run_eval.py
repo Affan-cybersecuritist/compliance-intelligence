@@ -3,7 +3,7 @@
     python eval/run_eval.py                      # retrieval only, no LLM, fast
     python eval/run_eval.py --llm ollama         # also run the verdict step (uses OLLAMA_MODEL)
 
-Writes docs/EVAL.md. Gold labels live in eval/gold_northbridge.json -- edit them if you disagree.
+Writes docs/EVAL_<llm>.md. Gold labels live in eval/gold_northbridge.json -- edit them if you disagree.
 """
 import argparse
 import asyncio
@@ -102,6 +102,7 @@ if __name__ == "__main__":
     ret = retrieval(gold, controls, chunks)
     rows = asyncio.run(verdicts(gold, controls, chunks, a.llm)) if a.llm else None
     from app.core.config import settings
-    out = report(gold, ret, rows, settings.OLLAMA_MODEL if a.llm == "ollama" else a.llm)
-    open(os.path.join(ROOT, "docs", "EVAL.md"), "w", encoding="utf-8").write(out) if os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True) is None else None
+    out = report(gold, ret, rows, {"ollama": settings.OLLAMA_MODEL, "groq": settings.GROQ_MODEL}.get(a.llm, a.llm))
+    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    open(os.path.join(ROOT, "docs", f"EVAL_{a.llm or 'retrieval'}.md"), "w", encoding="utf-8").write(out)
     print(out)
